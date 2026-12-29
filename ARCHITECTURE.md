@@ -373,9 +373,10 @@ reading logs. State is kept under the user cache directory so the monitor can
 suppress duplicate sends per agent, and recent log tails suppress sessions that
 already contain the monitor's resume prompt.
 
-Codex hook writers must merge into `~/.codex/hooks.json` instead of replacing
-the file. `scripts/dev/tmux-richer.sh` uses `scripts/lib/ensure-codex-hooks.ts`
-to add tmux-agent-status lifecycle hooks while preserving other hook owners.
+The tmux setup merges lifecycle hooks into `~/.claude/settings.json` and
+`~/.codex/hooks.json` via `scripts/lib/ensure-claude-hooks.ts` and
+`scripts/lib/ensure-codex-hooks.ts`. Existing hook entries are preserved, and
+rerunning setup does not add the same tmux command twice.
 
 To add a new update phase, implement the phase in `scripts/tasks/`, source it
 from `scripts/update.sh`, schedule it with the task runner, and document any new

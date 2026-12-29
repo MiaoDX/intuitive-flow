@@ -34,16 +34,16 @@ const existingHooks =
     : {};
 
 for (const event of hookEvents) {
-  existingHooks[event] = [
-    {
-      hooks: [
-        {
-          type: "command",
-          command: `${hookPath} ${event}`,
-        },
-      ],
-    },
-  ];
+  const previous = existingHooks[event];
+  const entries = Array.isArray(previous) ? previous : [];
+  const command = `${hookPath} ${event}`;
+  const alreadyPresent = entries.some((entry) => {
+    const hooks = entry?.hooks;
+    return Array.isArray(hooks) && hooks.some((hook) => hook?.type === "command" && hook.command === command);
+  });
+  if (!alreadyPresent) {
+    existingHooks[event] = [...entries, { hooks: [{ type: "command", command }] }];
+  }
 }
 
 settings.hooks = existingHooks;
